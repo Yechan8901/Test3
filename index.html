@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>오늘의 공부 명언</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📚 오늘의 공부 명언</h1>
+    <p id="quote">로딩 중...</p>
+    <button onclick="newQuote()">다른 명언 보기</button>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
+const quotes = [
+  "지금의 노력은 내일의 결과야.",
+  "게으름은 잠시의 달콤함, 후회는 평생의 쓴맛.",
+  "작은 습관이 큰 변화를 만든다.",
+  "포기하지 말아라. 마지막이 가장 빛난다.",
+  "오늘 공부 안 하면, 내일의 너는 후회한다."
+];
+
+function newQuote() {
+  const randomIndex = Math.floor(Math.random() * quotes.length);
+  document.getElementById("quote").innerText = quotes[randomIndex];
+}
+
+newQuote(); // 첫 실행
+body {
+  font-family: 'Pretendard', sans-serif;
+  background: linear-gradient(120deg, #ffe8ec, #fff7d6);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  text-align: center;
+  background-color: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+#quote {
+  font-size: 1.2rem;
+  margin: 20px 0;
+}
+
+button {
+  border: none;
+  background-color: #ff7b9c;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px
